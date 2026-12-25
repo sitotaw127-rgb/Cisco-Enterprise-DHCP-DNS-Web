@@ -1,0 +1,31 @@
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname SW1
+
+! 1. ሶስቱን VLANs መፍጠር
+SW1(config)# vlan 10
+SW1(config-vlan)# name IT
+SW1(config-vlan)# vlan 20
+SW1(config-vlan)# name HR
+SW1(config-vlan)# vlan 30
+SW1(config-vlan)# name Servers
+SW1(config-vlan)# exit
+
+! 2. ፖርቶችን መመደብ
+SW1(config)# interface fastEthernet 0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 10
+
+SW1(config)# interface fastEthernet 0/2
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 20
+
+SW1(config)# interface fastEthernet 0/3
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 30
+
+! 3. Trunk ማዋቀር
+SW1(config)# interface gigabitEthernet 0/1
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# end
+SW1# write memory
